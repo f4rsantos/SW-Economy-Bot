@@ -6,6 +6,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from typing import List, Optional
+from utils.date_utils import as_utc
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,7 +24,7 @@ class Battle:
             war_id=row["war_id"],
             world_id=row["world_id"],
             world_name=row["world_name"],
-            date_start=row["date_start"],
+            date_start=as_utc(row["date_start"]),
         )
 
     @classmethod
@@ -67,7 +68,7 @@ class BattleSummary:
             id=row["id"],
             war_id=row["war_id"],
             world_name=row["world_name"],
-            date_start=row["date_start"],
+            date_start=as_utc(row["date_start"]),
             fleet_count=row["fleet_count"],
             sides=row["sides"],
         )

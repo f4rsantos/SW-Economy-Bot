@@ -6,6 +6,7 @@
 from dataclasses import dataclass
 from datetime import datetime
 from typing import List
+from utils.date_utils import as_utc
 
 
 @dataclass(frozen=True, slots=True)
@@ -41,7 +42,7 @@ class BlockadeSummary:
         return cls(
             id=row["id"],
             world_name=row["world_name"],
-            date_start=row["date_start"],
+            date_start=as_utc(row["date_start"]),
             targets=row["targets"],
             fleet_count=row["fleet_count"],
             blockading_factions=row["blockading_factions"],
