@@ -9,6 +9,8 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.append(str(Path(__file__).resolve().parent / "core"))
+
 logging.basicConfig(
     level=logging.ERROR,
     format='%(message)s',

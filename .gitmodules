@@ -1,0 +1,4 @@
+[submodule "core"]
+	path = core
+	url = https://github.com/Solar-Wars-Universe/SW-Core.git
+	branch = main
