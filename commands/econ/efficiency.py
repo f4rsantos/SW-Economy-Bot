@@ -110,7 +110,7 @@ async def efficiency(interaction: discord.Interaction, faction: str):
     if info['breakdown']['by_resource']:
         rows = []
         for resource, count in sorted(info['breakdown']['by_resource'].items(), key=lambda x: x[1], reverse=True):
-            pct = int(count / info['building_count'] * 100) if info['building_count'] > 0 else 0
+            pct = int(count / info['building_count_weighted'] * 100) if info['building_count_weighted'] > 0 else 0
             rows.append([resource, f"{count:,}", f"{pct}%"])
         if rows:
             fields.append({
